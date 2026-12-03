@@ -200,9 +200,9 @@
   </header>
 
   <!-- MODAL DE GRÁFICO EM TELA CHEIA -->
-  <div id="chart-fullscreen-modal" onclick="handleModalBackdropClick(event)" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-xs p-3 sm:p-6 flex items-center justify-center">
-    <div class="bg-white border border-borderSubtle rounded-2xl shadow-2xl w-full max-w-[1440px] h-[82vh] max-h-[820px] flex flex-col p-4 sm:p-5">
-      <div class="flex items-center justify-between gap-3 border-b border-borderSubtle pb-3 mb-3">
+  <div id="chart-fullscreen-modal" onclick="handleModalBackdropClick(event)" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-xs p-2 sm:p-3 flex items-center justify-center">
+    <div class="bg-white border border-borderSubtle rounded-xl shadow-2xl w-full h-[96vh] flex flex-col p-3 sm:p-4">
+      <div class="flex items-center justify-between gap-3 border-b border-borderSubtle pb-2.5 mb-2.5 shrink-0">
         <div class="min-w-0">
           <h2 id="fullscreen-chart-title" class="text-sm sm:text-base font-extrabold uppercase tracking-wide text-navy truncate">
             Visualização Ampliada
@@ -218,8 +218,8 @@
           <span>Fechar (ESC)</span>
         </button>
       </div>
-      <div class="relative flex-1 min-h-0">
-        <canvas id="canvasFullscreenChart"></canvas>
+      <div class="relative flex-1 w-full h-full min-h-0 overflow-hidden">
+        <canvas id="canvasFullscreenChart" class="w-full h-full block"></canvas>
       </div>
     </div>
   </div>
@@ -1009,13 +1009,21 @@
 
       const clonedData = {
         labels: [...sourceChart.data.labels],
-        datasets: sourceChart.data.datasets.map(ds => ({ ...ds, data: [...ds.data] }))
+        datasets: sourceChart.data.datasets.map(ds => ({
+          ...ds,
+          data: [...ds.data],
+          clip: false
+        }))
       };
 
+      const baseDatalabels = sourceChart.options.plugins?.datalabels || {};
       const clonedOptions = {
         ...sourceChart.options,
         responsive: true,
         maintainAspectRatio: false,
+        layout: {
+          padding: { top: 24, right: 24, left: 10, bottom: 10 }
+        },
         plugins: {
           ...sourceChart.options.plugins,
           legend: {
@@ -1024,6 +1032,33 @@
             labels: {
               ...(sourceChart.options.plugins?.legend?.labels || {}),
               font: { size: 12, weight: '700' }
+            }
+          },
+          datalabels: {
+            ...baseDatalabels,
+            clip: false,
+            clamp: false,
+            font: {
+              ...(baseDatalabels.font || {}),
+              size: 11,
+              weight: '800'
+            }
+          }
+        },
+        scales: {
+          ...sourceChart.options.scales,
+          x: {
+            ...(sourceChart.options.scales?.x || {}),
+            ticks: {
+              ...(sourceChart.options.scales?.x?.ticks || {}),
+              font: { size: 11, weight: '600' }
+            }
+          },
+          y: {
+            ...(sourceChart.options.scales?.y || {}),
+            ticks: {
+              ...(sourceChart.options.scales?.y?.ticks || {}),
+              font: { size: 11, weight: '600' }
             }
           }
         }
@@ -1035,8 +1070,13 @@
         data: clonedData,
         options: clonedOptions
       });
+
+      requestAnimationFrame(() => {
+        if (fullscreenChartInstance) fullscreenChartInstance.resize();
+      });
     };
 
+  
     window.closeFullscreenChart = function () {
       const modal = document.getElementById('chart-fullscreen-modal');
       modal.classList.add('hidden');
@@ -1267,6 +1307,7 @@
               align: 'end',
               labels: { boxWidth: 10, boxHeight: 3, font: { size: 10, weight: '700' }, color: PALETTE.navy }
             },
+            
             tooltip: {
               backgroundColor: PALETTE.navy,
               callbacks: {
