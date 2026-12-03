@@ -9,7 +9,7 @@ from firebase_admin import credentials, firestore
 
 # --- CONFIGURAÇÕES ---
 SERVICE_ACCOUNT_PATH = "painelmanutencao-firebase.json"
-EXCEL_PATH = "dados_painel.xlsm"  # Ajuste para o nome exato do seu arquivo (.xlsm ou .xlsx)
+EXCEL_PATH = "dados_painel.xlsx"  # Ajuste para o nome exato do seu arquivo (.xlsm ou .xlsx)
 
 # Mapeamento: "Nome exato da aba no Excel": "nome_da_colecao_no_firestore"
 ABAS_PARA_COLECOES = {
