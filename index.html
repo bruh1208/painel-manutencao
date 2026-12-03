@@ -1272,6 +1272,20 @@
           sectorRows.filter(r => r.equipamento === eq).forEach(r => {
             mapByDate[r.data] = Number(r.disp_pct);
           });
+
+       const valoresValidos = datasets
+         .flatMap(ds => ds.data)
+         .filter(v => v !== null && Number.isFinite(v));
+   
+       const menorValor = valoresValidos.length
+        ? Math.min(...valoresValidos)
+         : 0;
+
+        const minY = Math.max(
+          0,
+          Math.floor((menorValor - 5) / 5) * 5
+         );
+          
           const color = SERIES_COLORS[eq] || PALETTE.navy;
           return {
             label: eq,
@@ -1351,7 +1365,7 @@
               ticks: { font: { size: 9.5, weight: '600' }, color: PALETTE.slate, maxRotation: 0 }
             },
             y: {
-              min: 75,
+             min: minY,
               max: 100,
               grid: { color: PALETTE.grid },
               border: { display: false },
