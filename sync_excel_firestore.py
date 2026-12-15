@@ -20,9 +20,9 @@ ABAS_PARA_COLECOES = {
 
 # Campos usados para compor o ID único de cada documento por aba
 CAMPOS_ID_POR_ABA = {
-    "disponibilidade": ["data", "setor", "equipamento"],
-    "preventiva": ["OS"],
-    "confiabilidade": ["med", "setor", "equipamento"],
+    "Disponibilidade": ["data", "setor", "equipamento"],
+    "Preventiva": ["OS"],
+    "Confiabilidade": ["med", "setor", "equipamento"],
 }
 
 
