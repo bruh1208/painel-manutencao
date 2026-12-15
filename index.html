@@ -717,7 +717,7 @@
     initFirebaseBackend();
   </script>
 
-  <!-- LÓGICA PRINCIPAL DO DASHBOARD -->
+  <!-- LÓGICA PRINCIPAL DO DASHBOARD -->>
   <script>
     Chart.register(ChartDataLabels);
 
@@ -795,6 +795,27 @@
       const [y, m, d] = isoStr.split('-');
       return `${d}/${m}`;
     };
+
+    function generateDateRangeISO(startIso, endIso) {
+      if (!startIso || !endIso) return [];
+      const [sy, sm, sd] = startIso.split('-').map(Number);
+      const [ey, em, ed] = endIso.split('-').map(Number);
+      if (!sy || !sm || !sd || !ey || !em || !ed) return [];
+
+      const cur = new Date(Date.UTC(sy, sm - 1, sd));
+      const end = new Date(Date.UTC(ey, em - 1, ed));
+      if (cur > end) return [];
+
+      const list = [];
+      while (cur <= end) {
+        const y = cur.getUTCFullYear();
+        const m = String(cur.getUTCMonth() + 1).padStart(2, '0');
+        const d = String(cur.getUTCDate()).padStart(2, '0');
+        list.push(`${y}-${m}-${d}`);
+        cur.setUTCDate(cur.getUTCDate() + 1);
+      }
+      return list;
+    }
 
     function showToast(message, type = 'info') {
       const el = document.getElementById('toast-banner');
@@ -1000,8 +1021,6 @@
 
       modal.classList.remove('hidden');
 
-      // Use a configuração ORIGINAL do gráfico, não as opções resolvidas
-      // internamente pelo Chart.js. Isso preserva callbacks e estilos das séries.
       const sourceConfig = sourceChart.config;
       const rawData = sourceConfig.data || sourceChart.data;
       const rawOptions = sourceConfig.options || {};
@@ -1044,7 +1063,6 @@
         options: clonedOptions
       });
 
-      // Aguarda o modal entrar no layout antes de calcular o tamanho do canvas.
       requestAnimationFrame(() => requestAnimationFrame(() => {
         if (fullscreenChartInstance) {
           const wrapper = fsCanvas.parentElement;
@@ -1210,7 +1228,11 @@
         `;
       }).join('');
 
-      const uniqueDates = Array.from(new Set(filtered.map(r => r.data))).sort();
+      const allFilteredDates = filtered.map(r => r.data).filter(Boolean).sort();
+      const startBound = state.filters.startDate || (allFilteredDates[0] || '');
+      const endBound = state.filters.endDate || (allFilteredDates[allFilteredDates.length - 1] || '');
+      const rangeDates = generateDateRangeISO(startBound, endBound);
+      const uniqueDates = rangeDates.length ? rangeDates : Array.from(new Set(allFilteredDates));
       const labelsBR = uniqueDates.map(fmtDateBR);
 
       buildSectorAvailabilityChart('canvasDispCompressores', 'badge-media-comp', 'Compressores', uniqueDates, labelsBR, filtered);
@@ -1231,8 +1253,23 @@
       const sectorRows = filteredRows.filter(r => rowMatchesChart(r, chartName));
       const badgeEl = document.getElementById(badgeId);
 
-      if (sectorRows.length) {
-        const mediaSetor = sectorRows.reduce((acc, r) => acc + Number(r.disp_pct), 0) / sectorRows.length;
+      const defaultEquips = SETOR_EQUIPAMENTOS[chartName] || [];
+      const foundEquips = Array.from(new Set(sectorRows.map(r => r.equipamento).filter(Boolean)));
+      const equips = Array.from(new Set([...defaultEquips, ...foundEquips]));
+
+      const activeEquips = equips.filter(eq => state.visibleSeries[eq] !== false);
+      const totalPontosEsperados = uniqueDates.length * activeEquips.length;
+
+      if (totalPontosEsperados > 0) {
+        const seriesArrays = activeEquips.map(eq => {
+          const mapByDate = {};
+          sectorRows.filter(r => r.equipamento === eq).forEach(r => {
+            mapByDate[r.data] = Number(r.disp_pct);
+          });
+          return uniqueDates.map(d => (mapByDate[d] !== undefined ? mapByDate[d] : 100));
+        });
+        const somaGeral = seriesArrays.flat().reduce((acc, v) => acc + v, 0);
+        const mediaSetor = somaGeral / totalPontosEsperados;
         badgeEl.textContent = `(${fmtPct(mediaSetor)})`;
         badgeEl.className = `ml-1 font-extrabold ${mediaSetor >= META_DISP ? 'text-okGreen' : 'text-critRed'}`;
       } else {
@@ -1240,41 +1277,33 @@
         badgeEl.className = 'ml-1 font-semibold text-slate-400';
       }
 
-      const defaultEquips = SETOR_EQUIPAMENTOS[chartName] || [];
-      const foundEquips = Array.from(new Set(sectorRows.map(r => r.equipamento).filter(Boolean)));
-      const equips = Array.from(new Set([...defaultEquips, ...foundEquips]));
-
-      const datasets = equips
-        .filter(eq => state.visibleSeries[eq] !== false)
-        .map(eq => {
-          const mapByDate = {};
-          sectorRows.filter(r => r.equipamento === eq).forEach(r => {
-            mapByDate[r.data] = Number(r.disp_pct);
-          });
-          const color = SERIES_COLORS[eq] || PALETTE.navy;
-          return {
-            label: eq,
-            data: uniqueDates.map(d => (mapByDate[d] !== undefined ? mapByDate[d] : null)),
-            borderColor: color,
-            backgroundColor: color,
-            borderWidth: 2,
-            tension: 0.25,
-            spanGaps: true,
-            pointRadius: (ctx) => {
-              const v = ctx.dataset.data[ctx.dataIndex];
-              return v !== null && v < META_DISP ? 4.5 : 2.5;
-            },
-            pointBackgroundColor: (ctx) => {
-              const v = ctx.dataset.data[ctx.dataIndex];
-              return v !== null && v < META_DISP ? PALETTE.red : ctx.dataset.borderColor;
-            },
-            pointBorderColor: '#ffffff',
-            pointBorderWidth: 1.2
-          };
+      const datasets = activeEquips.map(eq => {
+        const mapByDate = {};
+        sectorRows.filter(r => r.equipamento === eq).forEach(r => {
+          mapByDate[r.data] = Number(r.disp_pct);
         });
+        const color = SERIES_COLORS[eq] || PALETTE.navy;
+        return {
+          label: eq,
+          data: uniqueDates.map(d => (mapByDate[d] !== undefined ? mapByDate[d] : 100)),
+          borderColor: color,
+          backgroundColor: color,
+          borderWidth: 2,
+          tension: 0.25,
+          spanGaps: true,
+          pointRadius: (ctx) => {
+            const v = ctx.dataset.data[ctx.dataIndex];
+            return v !== null && v < META_DISP ? 4.5 : 2.5;
+          },
+          pointBackgroundColor: (ctx) => {
+            const v = ctx.dataset.data[ctx.dataIndex];
+            return v !== null && v < META_DISP ? PALETTE.red : ctx.dataset.borderColor;
+          },
+          pointBorderColor: '#ffffff',
+          pointBorderWidth: 1.2
+        };
+      });
 
-      // Ajusta o início do eixo Y conforme o menor valor exibido,
-      // mantendo uma margem de 5 pontos percentuais abaixo dos dados.
       const valoresValidos = datasets
         .flatMap(ds => ds.data)
         .filter(v => v !== null && Number.isFinite(v));
@@ -1767,4 +1796,5 @@
     });
   </script>
 </body>
+</html>
 </html>
