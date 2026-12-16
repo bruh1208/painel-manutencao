@@ -28,7 +28,7 @@
             warnAmber: '#d97706',
             critRed: '#dc2626',
             okGreen: '#15803d',
-          } 
+          }
         }
       }
     };
@@ -91,347 +91,411 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- CABEÇALHO SUPERIOR FIXO / PRINCIPAL -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-borderSubtle shadow-xs">
-    <div class="max-w-[1680px] mx-auto px-3 sm:px-5 py-2.5 flex flex-col gap-2.5 ">
-      <div class="flex items-center justify-between gap-4 w-full"> 
-      </div>
-      <!-- Linha 1: Título, Subtítulo, Status Banco, Timer 15min e Botão Atualizar -->
+  <!-- TELA DE LOGIN -->
+  <div id="tela-login" class="min-h-screen flex items-center justify-center px-4 py-8">
+    <div class="w-full max-w-sm bg-white border border-borderSubtle rounded-xl shadow-md p-6 space-y-5">
       <div class="flex items-center gap-3">
-  <img
-      src="imagens.png"
-      alt="Logo Bundy"
-       class="w-10 h-10 sm:w-12 sm:h-12 rounded-lg object-contain shrink-0"
-      />
-       <div class="flex flex-col min-w-0">
-       <h1 class="text-sm sm:text-lg font-extrabold uppercase tracking-tight text-navy truncate">
-        PAINEL EXECUTIVO DE MANUTENÇÃO — DISPONIBILIDADE &amp; PREVENTIVAS
-       </h1>
-        <p class="text-[11px] sm:text-xs text-slate-500 font-medium mt-0.5 truncate">
-         Sincronização com Firestore &bull; Atualização Automática
-       </p>
-        </div>
-       
-         <!-- Status do Banco + Contador 15m + Atualizar Agora -->
-        <div class="flex flex-wrap items-center gap-2 shrink-0 ml-auto">
-          <div id="db-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[11px] font-semibold bg-slate-50 border-borderSubtle text-slate-700">
-            <span id="db-status-dot" class="w-2 h-2 rounded-full bg-amber-500"></span>
-            <span id="db-status-text">Iniciando banco...</span>
-          </div>
-        
-          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-borderSubtle bg-surface text-[11px] font-semibold text-navy">
-            <svg class="w-3.5 h-3.5 text-petrol shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
-            </svg>
-            <span>Auto-sync:</span>
-            <span id="auto-sync-timer" class="font-extrabold text-petrol tabular-nums">15:00</span>
-          </div>
-
-          <button id="btn-refresh-now" type="button" onclick="triggerManualSync()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold text-white bg-petrol hover:bg-teal-800 transition-colors cursor-pointer shadow-xs">
-            <svg id="refresh-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-            </svg>
-            <span>Atualizar Agora</span>
-          </button>
+        <img
+          src="./Captura de tela 2026-12-15 231426.png"
+          alt="Logo Bundy"
+          class="w-11 h-11 rounded-lg object-contain shrink-0"
+        />
+        <div>
+          <h2 class="text-sm font-extrabold uppercase tracking-tight text-navy">Acesso Restrito</h2>
+          <p class="text-xs text-slate-500 font-medium">Painel Executivo de Manutenção</p>
         </div>
       </div>
 
-      <!-- Linha 2: Seletores Globais de Dados -->
-      <div class="bg-surface border border-borderSubtle rounded-lg px-2.5 py-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 items-end">
+      <form id="form-login" class="space-y-3.5">
         <div>
-          <label for="filter-start-date" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-0.5">De (Data Inicial)</label>
-          <input id="filter-start-date" type="date" onchange="onGlobalFilterChange()" class="w-full px-2 py-1 text-xs font-medium bg-white border border-borderSubtle rounded-md text-navy focus:outline-none focus:ring-2 focus:ring-petrol" />
-        </div>
-
-        <div>
-          <label for="filter-end-date" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-0.5">Até (Data Final)</label>
-          <input id="filter-end-date" type="date" onchange="onGlobalFilterChange()" class="w-full px-2 py-1 text-xs font-medium bg-white border border-borderSubtle rounded-md text-navy focus:outline-none focus:ring-2 focus:ring-petrol" />
-        </div>
-
-        <div>
-          <label for="filter-sector" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-0.5">Setor / Gráfico</label>
-          <select id="filter-sector" onchange="onSectorFilterChange()" class="w-full px-2 py-1 text-xs font-semibold bg-white border border-borderSubtle rounded-md text-navy focus:outline-none focus:ring-2 focus:ring-petrol">
-            <option value="ALL">Todos os Setores</option>
-            <option value="Compressores">Setor 01 • Condensador</option>
-            <option value="Serpentina">Setor 02 • Serpentina</option>
-            <option value="PEW">Setor 03 • PEW</option>
-          </select>
+          <label for="login-email" class="block text-xs font-bold text-navy mb-1">E-mail</label>
+          <input
+            id="login-email"
+            type="email"
+            required
+            autocomplete="username"
+            placeholder="seu-email@empresa.com"
+            class="w-full px-3 py-2 text-xs sm:text-sm font-medium bg-surface border border-borderSubtle rounded-lg text-navy focus:outline-none focus:ring-2 focus:ring-petrol"
+          />
         </div>
 
         <div>
-          <label for="filter-equipment" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-0.5">Linha / Série</label>
-          <select id="filter-equipment" onchange="onGlobalFilterChange()" class="w-full px-2 py-1 text-xs font-semibold bg-white border border-borderSubtle rounded-md text-navy focus:outline-none focus:ring-2 focus:ring-petrol">
-            <option value="ALL">Todos as linhas</option>
-          </select>
+          <label for="login-senha" class="block text-xs font-bold text-navy mb-1">Senha</label>
+          <input
+            id="login-senha"
+            type="password"
+            required
+            autocomplete="current-password"
+            placeholder="••••••••"
+            class="w-full px-3 py-2 text-xs sm:text-sm font-medium bg-surface border border-borderSubtle rounded-lg text-navy focus:outline-none focus:ring-2 focus:ring-petrol"
+          />
         </div>
 
-        <div class="flex items-end gap-1.5">
-          <div class="flex-1 min-w-0">
-            <label for="filter-week" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-0.5">Período / Semana</label>
-            <select id="filter-week" onchange="onGlobalFilterChange()" class="w-full px-2 py-1 text-xs font-semibold bg-white border border-borderSubtle rounded-md text-navy focus:outline-none focus:ring-2 focus:ring-petrol">
-              <option value="ALL">Todos</option>
-            </select>
-          </div>
-          <button type="button" onclick="resetGlobalFilters()" title="Limpar filtros" class="px-2.5 py-1 text-xs font-semibold bg-white hover:bg-slate-100 text-slate-600 border border-borderSubtle rounded-md transition-colors cursor-pointer shrink-0">
-            Limpar
-          </button>
-        </div>
-      </div>
+        <p id="login-erro" class="hidden text-xs font-semibold text-critRed bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
 
-      <!-- Barra de 3 Abas Principais -->
-      <nav aria-label="Abas do Painel" class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-          <button id="tab-btn-1" type="button" onclick="switchTab(1)" class="tab-btn-active px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-bold transition-all cursor-pointer">
-            1. Disponibilidade Diária
-          </button>
-          <button id="tab-btn-2" type="button" onclick="switchTab(2)" class="tab-btn-inactive px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-bold transition-all cursor-pointer">
-            2. Preventivas (Schedule Compliance)
-          </button>
-          <button id="tab-btn-3" type="button" onclick="switchTab(3)" class="tab-btn-inactive px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-bold transition-all cursor-pointer">
-            3. Confiabilidade (MTBF &amp; MTTR)
-          </button>
-        </div>
-
-        <div class="flex items-center gap-2 text-[11px] font-semibold text-slate-500">
-          <span>Metas:</span>
-          <span class="px-2 py-0.5 rounded bg-navy/5 text-navy font-bold">Disp. &ge; 98,0%</span>
-          <span class="px-2 py-0.5 rounded bg-petrol/10 text-petrol font-bold">Prev. &ge; 90,0%</span>
-          <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-bold">MTBF &ge; 90h | MTTR &le; 1,5h</span>
-        </div>
-      </nav>
-    </div>
-  </header>
-
-  <!-- MODAL DE GRÁFICO EM TELA CHEIA -->
-  <div id="chart-fullscreen-modal" onclick="handleModalBackdropClick(event)" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm p-2 sm:p-3 flex items-center justify-center">
-    <div class="bg-white border border-borderSubtle rounded-xl shadow-2xl w-full h-full max-w-none max-h-none flex flex-col p-3 sm:p-5 min-h-0">
-      <div class="flex items-center justify-between gap-3 border-b border-borderSubtle pb-3 mb-3 shrink-0">
-        <div class="min-w-0">
-          <h2 id="fullscreen-chart-title" class="text-sm sm:text-base font-extrabold uppercase tracking-wide text-navy truncate">Visualização Ampliada</h2>
-          <p id="fullscreen-chart-subtitle" class="text-xs text-slate-500 font-medium">Pressione ESC ou clique fora para fechar</p>
-        </div>
-        <button type="button" onclick="closeFullscreenChart()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-navy transition-colors cursor-pointer shrink-0">
-          <span>Fechar (ESC)</span>
+        <button
+          id="btn-login-submit"
+          type="submit"
+          class="w-full py-2.5 px-4 rounded-lg text-xs sm:text-sm font-bold text-white bg-petrol hover:bg-teal-800 transition-colors cursor-pointer"
+        >
+          Entrar no Painel
         </button>
-      </div>
-      <div class="relative flex-1 min-h-0 min-w-0 w-full">
-        <canvas id="canvasFullscreenChart" style="display:block;width:100%;height:100%;"></canvas>
-      </div>
+      </form>
     </div>
   </div>
 
-  <!-- MENSAGEM DE FEEDBACK -->
-  <div id="toast-banner" class="fixed bottom-4 right-4 z-40 hidden max-w-md px-4 py-2.5 rounded-xl shadow-lg border text-xs font-bold transition-all"></div>
+  <!-- CONTEÚDO PRINCIPAL DO PAINEL (OCULTO ATÉ AUTENTICAR) -->
+  <div id="painel-conteudo" class="hidden min-h-screen flex flex-col">
 
-  <!-- ÁREA PRINCIPAL DAS 3 ABAS -->
-  <main class="flex-1 max-w-[1680px] w-full mx-auto px-3 sm:px-5 py-3 space-y-3">
+    <!-- CABEÇALHO SUPERIOR FIXO / PRINCIPAL -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-borderSubtle shadow-xs">
+      <div class="max-w-[1680px] mx-auto px-3 sm:px-5 py-2.5 flex flex-col gap-2.5">
+        <!-- Linha 1: Título, Subtítulo, Status Banco, Timer 15min e Botões -->
+        <div class="flex items-center gap-3">
+          <img
+            src="./Captura de tela 2026-12-15 231426.png"
+            alt="Logo Bundy"
+            class="w-10 h-10 sm:w-12 sm:h-12 rounded-lg object-contain shrink-0"
+          />
+          <div class="flex flex-col min-w-0">
+            <h1 class="text-sm sm:text-lg font-extrabold uppercase tracking-tight text-navy truncate">
+              PAINEL EXECUTIVO DE MANUTENÇÃO — DISPONIBILIDADE &amp; PREVENTIVAS
+            </h1>
+            <p class="text-[11px] sm:text-xs text-slate-500 font-medium mt-0.5 truncate">
+              Sincronização com Firestore &bull; Atualização Automática
+            </p>
+          </div>
 
-    <!-- ABA 1: DISPONIBILIDADE DIÁRIA -->
-    <section id="tab-panel-1" class="space-y-3">
-      <div id="tab1-kpis" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+          <!-- Status do Banco + Contador 15m + Atualizar Agora + Sair -->
+          <div class="flex flex-wrap items-center gap-2 shrink-0 ml-auto">
+            <div id="db-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[11px] font-semibold bg-slate-50 border-borderSubtle text-slate-700">
+              <span id="db-status-dot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+              <span id="db-status-text">Aguardando login...</span>
+            </div>
 
-      <div class="panel-card px-3.5 py-2 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="text-xs font-extrabold uppercase tracking-wide text-navy">Exibir Séries nos Gráficos:</span>
-          <div id="series-toggle-group" class="flex flex-wrap items-center gap-2"></div>
-        </div>
-        <span class="text-[11px] font-semibold text-slate-500">
-          Clique no gráfico para tela cheia &bull; Eixo Y: escala automática &bull; Meta: 98,0%
-        </span>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
-        <!-- Gráfico 1: Compressores -->
-        <div id="card-chart-compressores" class="panel-card p-3 flex flex-col h-[310px]">
-          <div class="flex items-center justify-between gap-2 mb-1.5">
-            <h2 class="text-xs font-extrabold uppercase tracking-wide text-navy truncate">
-              SETOR 01 • CONDENSADOR <span id="badge-media-comp" class="ml-1"></span>
-            </h2>
-            <button type="button" onclick="openFullscreenChart('canvasDispCompressores', 'Setor 01 • Compressores', 'Pintura, Solda, Endireitadeira e Dobra — Disponibilidade Diária (%) vs. Meta 98,0%')" title="Ampliar gráfico" class="p-1 rounded hover:bg-slate-100 text-slate-500 hover:text-navy transition-colors cursor-pointer shrink-0">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-borderSubtle bg-surface text-[11px] font-semibold text-navy">
+              <svg class="w-3.5 h-3.5 text-petrol shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
               </svg>
+              <span>Auto-sync:</span>
+              <span id="auto-sync-timer" class="font-extrabold text-petrol tabular-nums">15:00</span>
+            </div>
+
+            <button id="btn-refresh-now" type="button" onclick="triggerManualSync()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold text-white bg-petrol hover:bg-teal-800 transition-colors cursor-pointer shadow-xs">
+              <svg id="refresh-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              <span>Atualizar Agora</span>
+            </button>
+
+            <button id="btn-logout" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-borderSubtle transition-colors cursor-pointer">
+              <span>Sair</span>
             </button>
           </div>
-          <div class="relative flex-1 min-h-0 chart-clickable" onclick="openFullscreenChart('canvasDispCompressores', 'Setor 01 • Compressores', 'Pintura, Solda, Endireitadeira e Dobra — Disponibilidade Diária (%) vs. Meta 98,0%')">
-            <canvas id="canvasDispCompressores"></canvas>
-          </div>
         </div>
 
-        <!-- Gráfico 2: Serpentina -->
-        <div id="card-chart-serpentina" class="panel-card p-3 flex flex-col h-[310px]">
-          <div class="flex items-center justify-between gap-2 mb-1.5">
-            <h2 class="text-xs font-extrabold uppercase tracking-wide text-navy truncate">
-              SETOR 02 • SERPENTINA <span id="badge-media-serp" class="ml-1"></span>
-            </h2>
-            <button type="button" onclick="openFullscreenChart('canvasDispSerpentina', 'Setor 02 • Serpentina', 'Endireitadeira e Dobra — Disponibilidade Diária (%) vs. Meta 98,0%')" title="Ampliar gráfico" class="p-1 rounded hover:bg-slate-100 text-slate-500 hover:text-navy transition-colors cursor-pointer shrink-0">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
-              </svg>
-            </button>
-          </div>
-          <div class="relative flex-1 min-h-0 chart-clickable" onclick="openFullscreenChart('canvasDispSerpentina', 'Setor 02 • Serpentina', 'Endireitadeira e Dobra — Disponibilidade Diária (%) vs. Meta 98,0%')">
-            <canvas id="canvasDispSerpentina"></canvas>
-          </div>
-        </div>
-
-        <!-- Gráfico 3: PEW -->
-        <div id="card-chart-pew" class="panel-card p-3 flex flex-col h-[310px]">
-          <div class="flex items-center justify-between gap-2 mb-1.5">
-            <h2 class="text-xs font-extrabold uppercase tracking-wide text-navy truncate">
-              SETOR 03 • PEW <span id="badge-media-pew" class="ml-1"></span>
-            </h2>
-            <button type="button" onclick="openFullscreenChart('canvasDispPew', 'Setor 03 • PEW', 'PEW 1 e PEW 2 — Disponibilidade Diária (%) vs. Meta 98,0%')" title="Ampliar gráfico" class="p-1 rounded hover:bg-slate-100 text-slate-500 hover:text-navy transition-colors cursor-pointer shrink-0">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
-              </svg>
-            </button>
-          </div>
-          <div class="relative flex-1 min-h-0 chart-clickable" onclick="openFullscreenChart('canvasDispPew', 'Setor 03 • PEW', 'PEW 1 e PEW 2 — Disponibilidade Diária (%) vs. Meta 98,0%')">
-            <canvas id="canvasDispPew"></canvas>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tabela Filtrável dos Registros Diários -->
-      <div class="panel-card p-3">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+        <!-- Linha 2: Seletores Globais de Dados -->
+        <div class="bg-surface border border-borderSubtle rounded-lg px-2.5 py-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 items-end">
           <div>
-            <h3 class="text-xs font-extrabold uppercase tracking-wide text-navy">Registros Diários de Disponibilidade (Filtrados)</h3>
-            <p class="text-[11px] text-slate-500">Exibindo os registros roteados por equipamento e filtrados pelos critérios ativos.</p>
+            <label for="filter-start-date" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-0.5">De (Data Inicial)</label>
+            <input id="filter-start-date" type="date" onchange="onGlobalFilterChange()" class="w-full px-2 py-1 text-xs font-medium bg-white border border-borderSubtle rounded-md text-navy focus:outline-none focus:ring-2 focus:ring-petrol" />
           </div>
-          <div class="flex items-center gap-2">
-            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer">
-              <input id="only-below-meta" type="checkbox" onchange="renderDisponibilidadeTable()" class="rounded border-slate-300 text-petrol focus:ring-petrol" />
-              <span>Apenas abaixo da meta (&lt; 98,0%)</span>
-            </label>
-            <span id="disp-table-count" class="px-2 py-0.5 rounded bg-slate-100 text-[11px] font-bold text-navy">0 registros</span>
+
+          <div>
+            <label for="filter-end-date" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-0.5">Até (Data Final)</label>
+            <input id="filter-end-date" type="date" onchange="onGlobalFilterChange()" class="w-full px-2 py-1 text-xs font-medium bg-white border border-borderSubtle rounded-md text-navy focus:outline-none focus:ring-2 focus:ring-petrol" />
+          </div>
+
+          <div>
+            <label for="filter-sector" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-0.5">Setor / Gráfico</label>
+            <select id="filter-sector" onchange="onSectorFilterChange()" class="w-full px-2 py-1 text-xs font-semibold bg-white border border-borderSubtle rounded-md text-navy focus:outline-none focus:ring-2 focus:ring-petrol">
+              <option value="ALL">Todos os Setores</option>
+              <option value="Compressores">Setor 01 • Condensador</option>
+              <option value="Serpentina">Setor 02 • Serpentina</option>
+              <option value="PEW">Setor 03 • PEW</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="filter-equipment" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-0.5">Linha / Série</label>
+            <select id="filter-equipment" onchange="onGlobalFilterChange()" class="w-full px-2 py-1 text-xs font-semibold bg-white border border-borderSubtle rounded-md text-navy focus:outline-none focus:ring-2 focus:ring-petrol">
+              <option value="ALL">Todos as linhas</option>
+            </select>
+          </div>
+
+          <div class="flex items-end gap-1.5">
+            <div class="flex-1 min-w-0">
+              <label for="filter-week" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-0.5">Período / Semana</label>
+              <select id="filter-week" onchange="onGlobalFilterChange()" class="w-full px-2 py-1 text-xs font-semibold bg-white border border-borderSubtle rounded-md text-navy focus:outline-none focus:ring-2 focus:ring-petrol">
+                <option value="ALL">Todos</option>
+              </select>
+            </div>
+            <button type="button" onclick="resetGlobalFilters()" title="Limpar filtros" class="px-2.5 py-1 text-xs font-semibold bg-white hover:bg-slate-100 text-slate-600 border border-borderSubtle rounded-md transition-colors cursor-pointer shrink-0">
+              Limpar
+            </button>
           </div>
         </div>
 
-        <div class="overflow-x-auto max-h-60 custom-scroll border border-borderSubtle rounded-lg">
-          <table class="w-full text-xs text-left border-collapse">
-            <thead class="sticky top-0 bg-slate-100 text-navy font-bold uppercase text-[10px]">
-              <tr>
-                <th class="py-2 px-3">Data</th>
-                <th class="py-2 px-3">Gráfico / Destino</th>
-                <th class="py-2 px-3">Equipamento / Linha </th>
-                <th class="py-2 px-3 text-right">Disponibilidade</th>
-                <th class="py-2 px-3 text-center">Status vs. Meta (98,0%)</th>
-              </tr>
-            </thead>
-            <tbody id="disp-table-body" class="divide-y divide-slate-100 bg-white"></tbody>
-          </table>
+        <!-- Barra de 3 Abas Principais -->
+        <nav aria-label="Abas do Painel" class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <button id="tab-btn-1" type="button" onclick="switchTab(1)" class="tab-btn-active px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-bold transition-all cursor-pointer">
+              1. Disponibilidade Diária
+            </button>
+            <button id="tab-btn-2" type="button" onclick="switchTab(2)" class="tab-btn-inactive px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-bold transition-all cursor-pointer">
+              2. Preventivas (Schedule Compliance)
+            </button>
+            <button id="tab-btn-3" type="button" onclick="switchTab(3)" class="tab-btn-inactive px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-bold transition-all cursor-pointer">
+              3. Confiabilidade (MTBF &amp; MTTR)
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2 text-[11px] font-semibold text-slate-500">
+            <span>Metas:</span>
+            <span class="px-2 py-0.5 rounded bg-navy/5 text-navy font-bold">Disp. &ge; 98,0%</span>
+            <span class="px-2 py-0.5 rounded bg-petrol/10 text-petrol font-bold">Prev. &ge; 90,0%</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-bold">MTBF &ge; 90h | MTTR &le; 1,5h</span>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- MODAL DE GRÁFICO EM TELA CHEIA -->
+    <div id="chart-fullscreen-modal" onclick="handleModalBackdropClick(event)" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm p-2 sm:p-3 flex items-center justify-center">
+      <div class="bg-white border border-borderSubtle rounded-xl shadow-2xl w-full h-full max-w-none max-h-none flex flex-col p-3 sm:p-5 min-h-0">
+        <div class="flex items-center justify-between gap-3 border-b border-borderSubtle pb-3 mb-3 shrink-0">
+          <div class="min-w-0">
+            <h2 id="fullscreen-chart-title" class="text-sm sm:text-base font-extrabold uppercase tracking-wide text-navy truncate">Visualização Ampliada</h2>
+            <p id="fullscreen-chart-subtitle" class="text-xs text-slate-500 font-medium">Pressione ESC ou clique fora para fechar</p>
+          </div>
+          <button type="button" onclick="closeFullscreenChart()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-navy transition-colors cursor-pointer shrink-0">
+            <span>Fechar (ESC)</span>
+          </button>
+        </div>
+        <div class="relative flex-1 min-h-0 min-w-0 w-full">
+          <canvas id="canvasFullscreenChart" style="display:block;width:100%;height:100%;"></canvas>
         </div>
       </div>
-    </section>
+    </div>
 
-    <!-- ABA 2: PREVENTIVAS (SCHEDULE COMPLIANCE) -->
-    <section id="tab-panel-2" class="hidden space-y-3">
-      <div id="tab2-kpis" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+    <!-- ÁREA PRINCIPAL DAS 3 ABAS -->
+    <main class="flex-1 max-w-[1680px] w-full mx-auto px-3 sm:px-5 py-3 space-y-3">
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
-        <div class="lg:col-span-6 panel-card p-3.5 flex flex-col justify-between gap-3">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-1">
-              <h2 class="text-xs font-extrabold uppercase tracking-wide text-navy">
-                ADERÊNCIA PREVENTIVA (%) vs. META (90,0%)
+      <!-- ABA 1: DISPONIBILIDADE DIÁRIA -->
+      <section id="tab-panel-1" class="space-y-3">
+        <div id="tab1-kpis" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+
+        <div class="panel-card px-3.5 py-2 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wide text-navy">Exibir Séries nos Gráficos:</span>
+            <div id="series-toggle-group" class="flex flex-wrap items-center gap-2"></div>
+          </div>
+          <span class="text-[11px] font-semibold text-slate-500">
+            Clique no gráfico para tela cheia &bull; Eixo Y: escala automática &bull; Meta: 98,0%
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+          <!-- Gráfico 1: Compressores -->
+          <div id="card-chart-compressores" class="panel-card p-3 flex flex-col h-[310px]">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <h2 class="text-xs font-extrabold uppercase tracking-wide text-navy truncate">
+                SETOR 01 • CONDENSADOR <span id="badge-media-comp" class="ml-1"></span>
               </h2>
-              <button type="button" onclick="openFullscreenChart('canvasPrevAderencia', 'Aderência Preventiva (%) vs. Meta (90,0%)', 'Percentual de OS concluídas por período')" title="Ampliar gráfico" class="p-1 rounded hover:bg-slate-100 text-slate-500 hover:text-navy transition-colors cursor-pointer shrink-0">
+              <button type="button" onclick="openFullscreenChart('canvasDispCompressores', 'Setor 01 • Compressores', 'Pintura, Solda, Endireitadeira e Dobra — Disponibilidade Diária (%) vs. Meta 98,0%')" title="Ampliar gráfico" class="p-1 rounded hover:bg-slate-100 text-slate-500 hover:text-navy transition-colors cursor-pointer shrink-0">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
                 </svg>
               </button>
             </div>
-            <div class="relative h-56 chart-clickable" onclick="openFullscreenChart('canvasPrevAderencia', 'Aderência Preventiva (%) vs. Meta (90,0%)', 'Percentual de OS concluídas por período')">
-              <canvas id="canvasPrevAderencia"></canvas>
+            <div class="relative flex-1 min-h-0 chart-clickable" onclick="openFullscreenChart('canvasDispCompressores', 'Setor 01 • Compressores', 'Pintura, Solda, Endireitadeira e Dobra — Disponibilidade Diária (%) vs. Meta 98,0%')">
+              <canvas id="canvasDispCompressores"></canvas>
             </div>
           </div>
 
-          <div class="border-t border-borderSubtle pt-2.5">
-            <div class="flex items-center justify-between mb-1.5">
-              <span class="text-[11px] font-extrabold uppercase tracking-wide text-navy">Resumo por Período de OS Preventivas</span>
-              <span class="text-[10px] font-medium text-slate-500">Aderência = (Concluídas &divide; Total OS) &times; 100</span>
+          <!-- Gráfico 2: Serpentina -->
+          <div id="card-chart-serpentina" class="panel-card p-3 flex flex-col h-[310px]">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <h2 class="text-xs font-extrabold uppercase tracking-wide text-navy truncate">
+                SETOR 02 • SERPENTINA <span id="badge-media-serp" class="ml-1"></span>
+              </h2>
+              <button type="button" onclick="openFullscreenChart('canvasDispSerpentina', 'Setor 02 • Serpentina', 'Endireitadeira e Dobra — Disponibilidade Diária (%) vs. Meta 98,0%')" title="Ampliar gráfico" class="p-1 rounded hover:bg-slate-100 text-slate-500 hover:text-navy transition-colors cursor-pointer shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+                </svg>
+              </button>
             </div>
-            <div class="overflow-x-auto border border-borderSubtle rounded-lg">
-              <table class="w-full text-xs text-center border-collapse">
-                <thead class="bg-slate-100 text-navy font-bold uppercase text-[10px]">
-                  <tr>
-                    <th class="py-1.5 px-2 text-left">Período</th>
-                    <th class="py-1.5 px-2">Total OS</th>
-                    <th class="py-1.5 px-2">Concluídas</th>
-                    <th class="py-1.5 px-2">Pendentes</th>
-                    <th class="py-1.5 px-2 text-right">Aderência</th>
-                  </tr>
-                </thead>
-                <tbody id="prev-summary-table" class="divide-y divide-slate-100 bg-white font-medium"></tbody>
-              </table>
+            <div class="relative flex-1 min-h-0 chart-clickable" onclick="openFullscreenChart('canvasDispSerpentina', 'Setor 02 • Serpentina', 'Endireitadeira e Dobra — Disponibilidade Diária (%) vs. Meta 98,0%')">
+              <canvas id="canvasDispSerpentina"></canvas>
             </div>
           </div>
-        </div>
 
-        <div class="lg:col-span-6 panel-card p-3.5 flex flex-col">
-          <div class="flex items-center justify-between gap-2 mb-1">
-            <h2 class="text-xs font-extrabold uppercase tracking-wide text-navy">
-              VOLUME POR PERÍODO: CONCLUÍDAS vs. PENDENTES
-            </h2>
-            <button type="button" onclick="openFullscreenChart('canvasPrevVolume', 'Volume por Período: Concluídas vs. Pendentes', 'Quantidade de OS preventivas por período')" title="Ampliar gráfico" class="p-1 rounded hover:bg-slate-100 text-slate-500 hover:text-navy transition-colors cursor-pointer shrink-0">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
-              </svg>
-            </button>
-          </div>
-          <div class="relative flex-1 min-h-[300px] chart-clickable" onclick="openFullscreenChart('canvasPrevVolume', 'Volume por Período: Concluídas vs. Pendentes', 'Quantidade de OS preventivas por período')">
-            <canvas id="canvasPrevVolume"></canvas>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ABA 3: CONFIABILIDADE (MTBF & MTTR) -->
-    <section id="tab-panel-3" class="hidden space-y-3">
-      <div id="tab3-kpis" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-        <div class="panel-card p-3.5 flex flex-col h-[340px]">
-          <div class="flex items-center justify-between gap-2 mb-1">
-            <h2 class="text-xs font-extrabold uppercase tracking-wide text-navy">
-              MTBF POR ÁREA (HORAS) — META &ge; 90,0 h
-            </h2>
-            <button type="button" onclick="openFullscreenChart('canvasMtbfArea', 'MTBF por Área (Horas) — Meta ≥ 90,0 h', 'Tempo médio entre falhas por setor')" title="Ampliar gráfico" class="p-1 rounded hover:bg-slate-100 text-slate-500 hover:text-navy transition-colors cursor-pointer shrink-0">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
-              </svg>
-            </button>
-          </div>
-          <div class="relative flex-1 min-h-0 chart-clickable" onclick="openFullscreenChart('canvasMtbfArea', 'MTBF por Área (Horas) — Meta ≥ 90,0 h', 'Tempo médio entre falhas por setor')">
-            <canvas id="canvasMtbfArea"></canvas>
+          <!-- Gráfico 3: PEW -->
+          <div id="card-chart-pew" class="panel-card p-3 flex flex-col h-[310px]">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <h2 class="text-xs font-extrabold uppercase tracking-wide text-navy truncate">
+                SETOR 03 • PEW <span id="badge-media-pew" class="ml-1"></span>
+              </h2>
+              <button type="button" onclick="openFullscreenChart('canvasDispPew', 'Setor 03 • PEW', 'PEW 1 e PEW 2 — Disponibilidade Diária (%) vs. Meta 98,0%')" title="Ampliar gráfico" class="p-1 rounded hover:bg-slate-100 text-slate-500 hover:text-navy transition-colors cursor-pointer shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+                </svg>
+              </button>
+            </div>
+            <div class="relative flex-1 min-h-0 chart-clickable" onclick="openFullscreenChart('canvasDispPew', 'Setor 03 • PEW', 'PEW 1 e PEW 2 — Disponibilidade Diária (%) vs. Meta 98,0%')">
+              <canvas id="canvasDispPew"></canvas>
+            </div>
           </div>
         </div>
 
-        <div class="panel-card p-3.5 flex flex-col h-[340px]">
-          <div class="flex items-center justify-between gap-2 mb-1">
-            <h2 class="text-xs font-extrabold uppercase tracking-wide text-navy">
-              MTTR POR ÁREA (HORAS) — LIMITE &le; 1,5 h
-            </h2>
-            <button type="button" onclick="openFullscreenChart('canvasMttrArea', 'MTTR por Área (Horas) — Limite ≤ 1,5 h', 'Tempo médio para reparo por setor')" title="Ampliar gráfico" class="p-1 rounded hover:bg-slate-100 text-slate-500 hover:text-navy transition-colors cursor-pointer shrink-0">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
-              </svg>
-            </button>
+        <!-- Tabela Filtrável dos Registros Diários -->
+        <div class="panel-card p-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+            <div>
+              <h3 class="text-xs font-extrabold uppercase tracking-wide text-navy">Registros Diários de Disponibilidade (Filtrados)</h3>
+              <p class="text-[11px] text-slate-500">Exibindo os registros roteados por equipamento e filtrados pelos critérios ativos.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer">
+                <input id="only-below-meta" type="checkbox" onchange="renderDisponibilidadeTable()" class="rounded border-slate-300 text-petrol focus:ring-petrol" />
+                <span>Apenas abaixo da meta (&lt; 98,0%)</span>
+              </label>
+              <span id="disp-table-count" class="px-2 py-0.5 rounded bg-slate-100 text-[11px] font-bold text-navy">0 registros</span>
+            </div>
           </div>
-          <div class="relative flex-1 min-h-0 chart-clickable" onclick="openFullscreenChart('canvasMttrArea', 'MTTR por Área (Horas) — Limite ≤ 1,5 h', 'Tempo médio para reparo por setor')">
-            <canvas id="canvasMttrArea"></canvas>
+
+          <div class="overflow-x-auto max-h-60 custom-scroll border border-borderSubtle rounded-lg">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead class="sticky top-0 bg-slate-100 text-navy font-bold uppercase text-[10px]">
+                <tr>
+                  <th class="py-2 px-3">Data</th>
+                  <th class="py-2 px-3">Gráfico / Destino</th>
+                  <th class="py-2 px-3">Equipamento / Linha </th>
+                  <th class="py-2 px-3 text-right">Disponibilidade</th>
+                  <th class="py-2 px-3 text-center">Status vs. Meta (98,0%)</th>
+                </tr>
+              </thead>
+              <tbody id="disp-table-body" class="divide-y divide-slate-100 bg-white"></tbody>
+            </table>
           </div>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
 
-  <!-- INTEGRAÇÃO DIRETA COM AS COLEÇÕES DO FIRESTORE -->
+      <!-- ABA 2: PREVENTIVAS (SCHEDULE COMPLIANCE) -->
+      <section id="tab-panel-2" class="hidden space-y-3">
+        <div id="tab2-kpis" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+          <div class="lg:col-span-6 panel-card p-3.5 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <h2 class="text-xs font-extrabold uppercase tracking-wide text-navy">
+                  ADERÊNCIA PREVENTIVA (%) vs. META (90,0%)
+                </h2>
+                <button type="button" onclick="openFullscreenChart('canvasPrevAderencia', 'Aderência Preventiva (%) vs. Meta (90,0%)', 'Percentual de OS concluídas por período')" title="Ampliar gráfico" class="p-1 rounded hover:bg-slate-100 text-slate-500 hover:text-navy transition-colors cursor-pointer shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+                  </svg>
+                </button>
+              </div>
+              <div class="relative h-56 chart-clickable" onclick="openFullscreenChart('canvasPrevAderencia', 'Aderência Preventiva (%) vs. Meta (90,0%)', 'Percentual de OS concluídas por período')">
+                <canvas id="canvasPrevAderencia"></canvas>
+              </div>
+            </div>
+
+            <div class="border-t border-borderSubtle pt-2.5">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[11px] font-extrabold uppercase tracking-wide text-navy">Resumo por Período de OS Preventivas</span>
+                <span class="text-[10px] font-medium text-slate-500">Aderência = (Concluídas &divide; Total OS) &times; 100</span>
+              </div>
+              <div class="overflow-x-auto border border-borderSubtle rounded-lg">
+                <table class="w-full text-xs text-center border-collapse">
+                  <thead class="bg-slate-100 text-navy font-bold uppercase text-[10px]">
+                    <tr>
+                      <th class="py-1.5 px-2 text-left">Período</th>
+                      <th class="py-1.5 px-2">Total OS</th>
+                      <th class="py-1.5 px-2">Concluídas</th>
+                      <th class="py-1.5 px-2">Pendentes</th>
+                      <th class="py-1.5 px-2 text-right">Aderência</th>
+                    </tr>
+                  </thead>
+                  <tbody id="prev-summary-table" class="divide-y divide-slate-100 bg-white font-medium"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 panel-card p-3.5 flex flex-col">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <h2 class="text-xs font-extrabold uppercase tracking-wide text-navy">
+                VOLUME POR PERÍODO: CONCLUÍDAS vs. PENDENTES
+              </h2>
+              <button type="button" onclick="openFullscreenChart('canvasPrevVolume', 'Volume por Período: Concluídas vs. Pendentes', 'Quantidade de OS preventivas por período')" title="Ampliar gráfico" class="p-1 rounded hover:bg-slate-100 text-slate-500 hover:text-navy transition-colors cursor-pointer shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+                </svg>
+              </button>
+            </div>
+            <div class="relative flex-1 min-h-[300px] chart-clickable" onclick="openFullscreenChart('canvasPrevVolume', 'Volume por Período: Concluídas vs. Pendentes', 'Quantidade de OS preventivas por período')">
+              <canvas id="canvasPrevVolume"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 3: CONFIABILIDADE (MTBF & MTTR) -->
+      <section id="tab-panel-3" class="hidden space-y-3">
+        <div id="tab3-kpis" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+          <div class="panel-card p-3.5 flex flex-col h-[340px]">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <h2 class="text-xs font-extrabold uppercase tracking-wide text-navy">
+                MTBF POR ÁREA (HORAS) — META &ge; 90,0 h
+              </h2>
+              <button type="button" onclick="openFullscreenChart('canvasMtbfArea', 'MTBF por Área (Horas) — Meta ≥ 90,0 h', 'Tempo médio entre falhas por setor')" title="Ampliar gráfico" class="p-1 rounded hover:bg-slate-100 text-slate-500 hover:text-navy transition-colors cursor-pointer shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+                </svg>
+              </button>
+            </div>
+            <div class="relative flex-1 min-h-0 chart-clickable" onclick="openFullscreenChart('canvasMtbfArea', 'MTBF por Área (Horas) — Meta ≥ 90,0 h', 'Tempo médio entre falhas por setor')">
+              <canvas id="canvasMtbfArea"></canvas>
+            </div>
+          </div>
+
+          <div class="panel-card p-3.5 flex flex-col h-[340px]">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <h2 class="text-xs font-extrabold uppercase tracking-wide text-navy">
+                MTTR POR ÁREA (HORAS) — LIMITE &le; 1,5 h
+              </h2>
+              <button type="button" onclick="openFullscreenChart('canvasMttrArea', 'MTTR por Área (Horas) — Limite ≤ 1,5 h', 'Tempo médio para reparo por setor')" title="Ampliar gráfico" class="p-1 rounded hover:bg-slate-100 text-slate-500 hover:text-navy transition-colors cursor-pointer shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+                </svg>
+              </button>
+            </div>
+            <div class="relative flex-1 min-h-0 chart-clickable" onclick="openFullscreenChart('canvasMttrArea', 'MTTR por Área (Horas) — Limite ≤ 1,5 h', 'Tempo médio para reparo por setor')">
+              <canvas id="canvasMttrArea"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MENSAGEM DE FEEDBACK -->
+  <div id="toast-banner" class="fixed bottom-4 right-4 z-40 hidden max-w-md px-4 py-2.5 rounded-xl shadow-lg border text-xs font-bold transition-all"></div>
+
+  <!-- INTEGRAÇÃO DIRETA COM AS COLEÇÕES DO FIRESTORE + AUTENTICAÇÃO -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, collection, getDocs, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -450,10 +514,12 @@
       confiabilidade: ["confiabilidade", "Confiabilidade"]
     };
 
-    let db = null;
-    let auth = null;
+    const app = initializeApp(firebaseConfig);
+    let auth = getAuth(app);
+    let db = getFirestore(app);
     let firestoreReady = false;
     let unsubscribeListeners = [];
+    let painelInicializado = false;
 
     function normalizeEquipmentName(raw) {
       const s = String(raw || "").trim();
@@ -472,10 +538,6 @@
       return s;
     }
 
-    // Roteamento explícito por equipamento:
-    // - "pintura", "solda", "endireitadeira", "dobra" -> Compressores
-    // - "endireitadeira", "dobra" -> Serpentina
-    // - "pew 1", "pew 2" -> PEW
     function getTargetChartsForEquipment(equipNorm, rawSetor) {
       const low = String(equipNorm || "").trim().toLowerCase();
       const targets = [];
@@ -634,17 +696,18 @@
       return combined;
     }
 
+    function clearRealtimeSubscriptions() {
+      unsubscribeListeners.forEach((fn) => {
+        try { fn(); } catch (_) {}
+      });
+      unsubscribeListeners = [];
+    }
+
     async function initFirebaseBackend() {
       try {
-        const app = initializeApp(firebaseConfig);
-        auth = getAuth(app);
-        db = getFirestore(app);
+        if (!auth.currentUser) return;
 
-        try {
-          await signInAnonymously(auth);
-        } catch (authErr) {
-          console.warn("Auth anônima não habilitada; tentando leitura direta:", authErr.message || authErr);
-        }
+        window.setDbStatus("connecting", "Carregando dados...");
 
         const [dispRows, prevRows, confRows] = await Promise.all([
           fetchBestCollectionDocs("disponibilidade"),
@@ -668,18 +731,15 @@
     }
 
     function setupRealtimeSubscriptions() {
-      if (!firestoreReady || !db) return;
-
-      unsubscribeListeners.forEach((fn) => {
-        try { fn(); } catch (_) {}
-      });
-      unsubscribeListeners = [];
+      if (!firestoreReady || !db || !auth.currentUser) return;
+      clearRealtimeSubscriptions();
 
       Object.entries(COLLECTIONS).forEach(([tipo, colNames]) => {
         colNames.forEach((colName) => {
           const unsub = onSnapshot(
             collection(db, colName),
             async () => {
+              if (!auth.currentUser) return;
               const allRows = await fetchBestCollectionDocs(tipo);
               if (allRows.length > 0) {
                 window.applyDatabaseCollection(tipo, allRows);
@@ -693,7 +753,7 @@
     }
 
     window.forceDatabaseSync = async function () {
-      if (!firestoreReady || !db) {
+      if (!auth.currentUser || !firestoreReady || !db) {
         window.renderAllDashboard();
         return;
       }
@@ -717,10 +777,72 @@
       }
     };
 
-    initFirebaseBackend();
+    const telaLogin = document.getElementById("tela-login");
+    const painelConteudo = document.getElementById("painel-conteudo");
+    const formLogin = document.getElementById("form-login");
+    const loginErro = document.getElementById("login-erro");
+    const btnLoginSubmit = document.getElementById("btn-login-submit");
+    const btnLogout = document.getElementById("btn-logout");
+
+    if (formLogin) {
+      formLogin.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (loginErro) loginErro.classList.add("hidden");
+
+        const email = document.getElementById("login-email").value.trim();
+        const senha = document.getElementById("login-senha").value;
+
+        if (btnLoginSubmit) {
+          btnLoginSubmit.disabled = true;
+          btnLoginSubmit.textContent = "Entrando...";
+        }
+
+        try {
+          await signInWithEmailAndPassword(auth, email, senha);
+          document.getElementById("login-senha").value = "";
+        } catch (err) {
+          if (loginErro) {
+            loginErro.textContent = "E-mail ou senha inválidos ou sem permissão de acesso.";
+            loginErro.classList.remove("hidden");
+          }
+        } finally {
+          if (btnLoginSubmit) {
+            btnLoginSubmit.disabled = false;
+            btnLoginSubmit.textContent = "Entrar no Painel";
+          }
+        }
+      });
+    }
+
+    if (btnLogout) {
+      btnLogout.addEventListener("click", async () => {
+        clearRealtimeSubscriptions();
+        painelInicializado = false;
+        firestoreReady = false;
+        await signOut(auth);
+      });
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        if (telaLogin) telaLogin.classList.add("hidden");
+        if (painelConteudo) painelConteudo.classList.remove("hidden");
+
+        if (!painelInicializado) {
+          painelInicializado = true;
+          await initFirebaseBackend();
+        }
+      } else {
+        clearRealtimeSubscriptions();
+        painelInicializado = false;
+        firestoreReady = false;
+        if (painelConteudo) painelConteudo.classList.add("hidden");
+        if (telaLogin) telaLogin.classList.remove("hidden");
+      }
+    });
   </script>
 
-  <!-- LÓGICA PRINCIPAL DO DASHBOARD -->>
+  <!-- LÓGICA PRINCIPAL DO DASHBOARD -->
   <script>
     Chart.register(ChartDataLabels);
 
@@ -1799,5 +1921,4 @@
     });
   </script>
 </body>
-</html>
 </html>
